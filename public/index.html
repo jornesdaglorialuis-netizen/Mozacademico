@@ -4,204 +4,285 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="MozAcadémico: ferramentas académicas, recursos educativos e serviços digitais.">
-  <title>MozAcadémico | Conhecimento e soluções digitais</title>
+  <meta name="description" content="MozAcadémico: apoio académico, ferramentas educativas e serviços digitais em Moçambique.">
+  <title>MozAcadémico | Plataforma Académica</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
-
+    html { scroll-behavior: smooth; }
     body {
       font-family: Arial, sans-serif;
       background: #f5f7fb;
       color: #202b3c;
       line-height: 1.6;
     }
-
     header {
       background: #102b50;
       color: white;
-      padding: 18px 7%;
+      padding: 17px 7%;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 15px;
     }
-
     .logo { font-size: 25px; font-weight: bold; }
     .logo span { color: #f2b544; }
-
-    nav { display: flex; gap: 22px; flex-wrap: wrap; }
+    nav { display: flex; gap: 20px; flex-wrap: wrap; }
     nav a { color: white; text-decoration: none; font-size: 14px; }
-
+    nav a:hover { color: #f2b544; }
     .hero {
       background: linear-gradient(120deg, #102b50, #17618b);
       color: white;
       padding: 85px 7%;
       text-align: center;
     }
-
-    .hero h1 { font-size: clamp(32px, 5vw, 48px); margin-bottom: 18px; }
-    .hero p { max-width: 720px; margin: 0 auto 28px; color: #e2edf7; }
-
+    .hero h1 { font-size: clamp(32px, 5vw, 49px); margin-bottom: 18px; }
+    .hero p { max-width: 760px; margin: 0 auto 28px; color: #e2edf7; }
     .btn {
       display: inline-block;
       background: #f2b544;
       color: #102b50;
-      padding: 13px 25px;
+      padding: 13px 24px;
       border-radius: 7px;
       text-decoration: none;
       font-weight: bold;
+      border: 0;
+      cursor: pointer;
     }
-
+    .btn:hover { background: #ffd071; }
+    .btn-secondary {
+      background: transparent;
+      color: white;
+      border: 1px solid white;
+      margin-left: 8px;
+    }
     main { padding: 55px 7%; }
+    section { scroll-margin-top: 25px; }
     .section-title { text-align: center; margin-bottom: 32px; }
     .section-title h2 { font-size: 29px; color: #102b50; }
     .section-title p { color: #64748b; margin-top: 8px; }
-
     .cards {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 22px;
     }
-
     .card {
       background: white;
-      padding: 27px;
+      padding: 26px;
       border-radius: 12px;
       box-shadow: 0 3px 15px #102b5010;
       border: 1px solid #e8edf3;
     }
-
-    .card .symbol { font-size: 32px; margin-bottom: 12px; }
+    .symbol { font-size: 32px; margin-bottom: 12px; }
     .card h3 { color: #102b50; margin-bottom: 10px; }
     .card p { color: #64748b; font-size: 14px; }
-
-    .notice {
-      margin-top: 40px;
+    .levels { margin-top: 55px; }
+    .pricing { margin-top: 65px; }
+    .price-card { text-align: center; }
+    .price {
+      font-size: 32px;
+      font-weight: bold;
+      color: #17618b;
+      margin: 12px 0;
+    }
+    .price-card .btn { margin-top: 18px; }
+    .free-card { border: 2px solid #198754; }
+    .free-card .price { color: #198754; }
+    .price-note {
+      text-align: center;
+      color: #64748b;
+      font-size: 13px;
+      margin-top: 20px;
+    }
+    .monograph {
+      margin-top: 25px;
       background: #e9f2fa;
-      padding: 25px;
-      border-radius: 10px;
+      padding: 28px;
+      border-radius: 12px;
       text-align: center;
     }
-
+    .student-area {
+      margin-top: 60px;
+      background: #102b50;
+      color: white;
+      padding: 40px 25px;
+      text-align: center;
+      border-radius: 14px;
+    }
+    .student-area p { color: #dce7f2; margin: 12px auto 22px; max-width: 650px; }
+    .notice {
+      margin-top: 55px;
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      text-align: center;
+    }
     footer {
       background: #102b50;
       color: #dce7f2;
       text-align: center;
-      padding: 25px;
+      padding: 28px;
       font-size: 13px;
     }
-
     @media (max-width: 600px) {
       header { justify-content: center; }
-      nav { justify-content: center; gap: 14px; }
+      nav { justify-content: center; gap: 13px; }
       .hero { padding: 60px 6%; }
+      .btn-secondary { margin: 10px 0 0; }
     }
   </style>
 </head>
 <body>
 
-  <header>
-    <div class="logo">Moz<span>Académico</span></div>
-    <nav>
-      <a href="#inicio">Início</a>
-      <a href="#academico">Área académica</a>
-      <a href="#educacao">Educação</a>
-      <a href="#loja">Loja</a>
-      <a href="#sobre">Sobre nós</a>
-    </nav>
-  </header>
+<header>
+  <div class="logo">Moz<span>Académico</span></div>
+  <nav>
+    <a href="#inicio">Início</a>
+    <a href="#academico">Serviços</a>
+    <a href="#niveis">Níveis de ensino</a>
+    <a href="#precos">Preços</a>
+    <a href="#sobre">Sobre nós</a>
+  </nav>
+</header>
 
-  <section class="hero" id="inicio">
-    <h1>Conhecimento, organização e soluções digitais</h1>
-    <p>
-      Uma plataforma criada para aproximar estudantes, professores
-      e investigadores de ferramentas académicas, recursos educativos
-      e serviços digitais.
-    </p>
-    <a class="btn" href="#academico">Explorar a plataforma</a>
+<section class="hero" id="inicio">
+  <h1>O teu conhecimento merece as melhores ferramentas.</h1>
+  <p>
+    Uma plataforma moçambicana dedicada ao apoio académico,
+    à aprendizagem e à organização de trabalhos escolares
+    e científicos, desde o ensino secundário até à pós-graduação.
+  </p>
+  <a class="btn" href="#precos">Conhecer os preços</a>
+  <a class="btn btn-secondary" href="#academico">Explorar serviços</a>
+</section>
+
+<main>
+  <section id="academico">
+    <div class="section-title">
+      <h2>Serviços académicos</h2>
+      <p>Ferramentas e apoio para diferentes necessidades académicas.</p>
+    </div>
+    <div class="cards">
+      <article class="card">
+        <div class="symbol">📝</div>
+        <h3>Trabalhos académicos</h3>
+        <p>Apoio na elaboração e organização de trabalhos, ensaios, relatórios e projectos.</p>
+      </article>
+      <article class="card">
+        <div class="symbol">📚</div>
+        <h3>Normas académicas</h3>
+        <p>Orientação na aplicação das normas APA, ABNT e regulamentos institucionais.</p>
+      </article>
+      <article class="card">
+        <div class="symbol">🔎</div>
+        <h3>Pesquisa e referências</h3>
+        <p>Apoio na pesquisa bibliográfica, citações e organização das referências.</p>
+      </article>
+      <article class="card">
+        <div class="symbol">📄</div>
+        <h3>Documentos académicos</h3>
+        <p>Preparação e organização de documentos para diferentes finalidades de estudo.</p>
+      </article>
+    </div>
   </section>
 
-  <main>
-    <section id="academico">
-      <div class="section-title">
-        <h2>Área académica</h2>
-        <p>Ferramentas para organizar e melhorar os teus trabalhos.</p>
-      </div>
+  <section class="levels" id="niveis">
+    <div class="section-title">
+      <h2>Para todos os níveis de ensino</h2>
+      <p>O apoio académico acompanha o estudante em diferentes etapas da sua formação.</p>
+    </div>
+    <div class="cards">
+      <article class="card">
+        <div class="symbol">🎒</div>
+        <h3>Ensino secundário</h3>
+        <p>Trabalhos escolares, exercícios, pesquisas e materiais de estudo.</p>
+      </article>
+      <article class="card">
+        <div class="symbol">🛠️</div>
+        <h3>Ensino técnico-profissional</h3>
+        <p>Relatórios, projectos técnicos e actividades de formação profissional.</p>
+      </article>
+      <article class="card">
+        <div class="symbol">🎓</div>
+        <h3>Ensino superior</h3>
+        <p>Ensaios, trabalhos de investigação, projectos e relatórios académicos.</p>
+      </article>
+      <article class="card">
+        <div class="symbol">🏛️</div>
+        <h3>Pós-graduação</h3>
+        <p>Apoio à organização de projectos, dissertações e trabalhos científicos.</p>
+      </article>
+    </div>
+  </section>
 
-      <div class="cards">
-        <article class="card">
-          <div class="symbol">📚</div>
-          <h3>Normas APA e ABNT</h3>
-          <p>Apoio à organização e formatação de trabalhos académicos.</p>
-        </article>
+  <section class="pricing" id="precos">
+    <div class="section-title">
+      <h2>Preços e pacotes</h2>
+      <p>Condições acessíveis para começares a utilizar o MozAcadémico.</p>
+    </div>
+    <div class="cards">
+      <article class="card price-card free-card">
+        <div class="symbol">🎁</div>
+        <h3>Primeira oportunidade</h3>
+        <div class="price">Grátis</div>
+        <p>Um trabalho gratuito por estudante, uma única vez.</p>
+        <a class="btn" href="#estudante">Começar</a>
+      </article>
+      <article class="card price-card">
+        <div class="symbol">📘</div>
+        <h3>Trabalho individual</h3>
+        <div class="price">100 MT</div>
+        <p>Um crédito para um trabalho académico.</p>
+        <a class="btn" href="#estudante">Escolher</a>
+      </article>
+      <article class="card price-card">
+        <div class="symbol">📚</div>
+        <h3>Pacote de 4 trabalhos</h3>
+        <div class="price">200 MT</div>
+        <p>Quatro créditos. Apenas 50 MT por trabalho.</p>
+        <a class="btn" href="#estudante">Escolher</a>
+      </article>
+      <article class="card price-card">
+        <div class="symbol">🏆</div>
+        <h3>Pacote de 6 trabalhos</h3>
+        <div class="price">300 MT</div>
+        <p>Seis créditos. Apenas 50 MT por trabalho.</p>
+        <a class="btn" href="#estudante">Escolher</a>
+      </article>
+    </div>
+    <div class="monograph">
+      <h3>Monografias e trabalhos de maior dimensão</h3>
+      <p>Os valores são definidos mediante análise das necessidades, extensão e complexidade do trabalho.</p>
+      <p><strong>Preço negociado directamente com o administrador.</strong></p>
+    </div>
+    <p class="price-note">
+      Os pacotes e créditos serão disponibilizados através de uma conta de estudante.
+      A compra e a geração de trabalhos serão activadas numa próxima fase.
+    </p>
+  </section>
 
-        <article class="card">
-          <div class="symbol">📝</div>
-          <h3>Citações e referências</h3>
-          <p>Ferramentas para preparar citações e referências bibliográficas.</p>
-        </article>
+  <section class="student-area" id="estudante">
+    <h2>Área do estudante</h2>
+    <p>
+      Em breve poderás criar uma conta, solicitar apoio académico,
+      acompanhar os teus trabalhos e consultar o saldo de créditos.
+    </p>
+    <span class="btn">Área em preparação</span>
+  </section>
 
-        <article class="card">
-          <div class="symbol">📄</div>
-          <h3>Modelos académicos</h3>
-          <p>Estruturas para projectos, relatórios, monografias e outros documentos.</p>
-        </article>
-      </div>
-    </section>
+  <section class="notice" id="sobre">
+    <h2>O conhecimento deve estar ao alcance de todos.</h2>
+    <p>
+      O MozAcadémico é uma iniciativa criada em Moçambique
+      para facilitar o acesso a ferramentas e apoio académico.
+    </p>
+  </section>
+</main>
 
-    <section id="educacao" style="margin-top:55px">
-      <div class="section-title">
-        <h2>Área educativa</h2>
-        <p>Conhecimento e materiais para apoiar a aprendizagem.</p>
-      </div>
-
-      <div class="cards">
-        <article class="card">
-          <div class="symbol">🎓</div>
-          <h3>Materiais de estudo</h3>
-          <p>Recursos de aprendizagem e conteúdos educativos.</p>
-        </article>
-
-        <article class="card">
-          <div class="symbol">💡</div>
-          <h3>Aprendizagem</h3>
-          <p>Conteúdos para desenvolver conhecimentos e competências.</p>
-        </article>
-      </div>
-    </section>
-
-    <section id="loja" style="margin-top:55px">
-      <div class="section-title">
-        <h2>Loja MozAcadémico</h2>
-        <p>Produtos, materiais académicos e serviços personalizados.</p>
-      </div>
-
-      <div class="cards">
-        <article class="card">
-          <div class="symbol">🛍️</div>
-          <h3>Produtos académicos</h3>
-          <p>Materiais de apoio aos estudos e à vida académica.</p>
-        </article>
-
-        <article class="card">
-          <div class="symbol">🖨️</div>
-          <h3>Serviços personalizados</h3>
-          <p>Serviços de impressão, personalização e soluções digitais.</p>
-        </article>
-      </div>
-    </section>
-
-    <section id="sobre" class="notice">
-      <h2>O conhecimento deve estar ao alcance de todos.</h2>
-      <p>MozAcadémico: uma plataforma em desenvolvimento, criada em Moçambique.</p>
-    </section>
-  </main>
-
-  <footer>
-    <p>© 2026 MozAcadémico. Todos os direitos reservados.</p>
-    <p>Conhecimento, organização e soluções digitais num só lugar.</p>
-  </footer>
+<footer>
+  <p>© 2026 MozAcadémico. Todos os direitos reservados.</p>
+  <p>Conhecimento, organização e soluções digitais num só lugar.</p>
+</footer>
 
 </body>
 </html>
