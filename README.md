@@ -1,6 +1,6 @@
 MozAcadémico
 
-Plataforma digital de apoio académico, ferramentas educativas e comércio electrónico.**
+Plataforma digital de apoio académico, ferramentas educativas e comércio electrónico.
 
 1. Apresentação
 
